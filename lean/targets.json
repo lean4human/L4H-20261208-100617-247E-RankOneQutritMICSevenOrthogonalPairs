@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100617-247E-RankOneQutritMICSevenOrthogonalPairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(E_a)_{a=0}^{8}$ be any rank-one minimal informationally complete measurement (MIC) on $\\mathbb{C}^3$. Two distinct effects $E_a$ and $E_b$ are orthogonal when $\\operatorname{tr}(E_aE_b)=0$. Conjecture 1 asserts that every such measurement satisfies\n$$\n\\#\\bigl\\{(a,b): 0\\le a<b\\le 8,\\ \\operatorname{tr}(E_a E_b)=0\\bigr\\}\\le 7.\n$$",
+          "title": "DeBrota, Fuchs and Stacey’s Conjecture 1 on orthogonal pairs in a rank-one qutrit MIC",
+          "value": "In the first dimension beyond the qubit case, the conjecture tests how many off-diagonal Gram entries can vanish, counted once per unordered pair, while nine rank-one effects remain informationally complete."
+        },
+        "zh": {
+          "statement": "设 $(E_a)_{a=0}^{8}$ 是 $\\mathbb{C}^3$ 上任意一个秩一最小信息完备测量（MIC）。若 $\\operatorname{tr}(E_aE_b)=0$，则称两个不同的效应 $E_a$ 与 $E_b$ 正交。猜想 1 断言每个这样的测量都满足\n$$\n\\#\\bigl\\{(a,b): 0\\le a<b\\le 8,\\ \\operatorname{tr}(E_a E_b)=0\\bigr\\}\\le 7.\n$$",
+          "title": "三维秩一最小信息完备测量的正交对（DeBrota、Fuchs 和 Stacey 猜想 1）",
+          "value": "在紧接二能级系统的三维情形中，该猜想检验九个秩一效应保持信息完备时，Gram 矩阵可有多少个为零的非对角条目，每个无序对只计一次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John B. DeBrota",
+          "Christopher A. Fuchs",
+          "Blake C. Stacey"
+        ],
+        "locator": "§2, Conjecture 1, printed p. 6, immediately after Example 1 and equation (19).",
+        "path": "README.md",
+        "prior_credit": "DeBrota, Fuchs and Stacey give an unbiased example with seven orthogonal pairs in Example 1 and propose the upper bound in Conjecture 1. The TrureTuring team’s cited Lean result refutes the bound by certifying a rank-one MIC with at least nine distinct unordered orthogonal pairs.",
+        "revision": "a8c8ea6657be24e805028a94bbcbe9947a9736d3",
+        "sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4"
+      },
+      "state": "preparing",
+      "target_digest": "ecbd303523b3af3802d2ef7962bcdf278a350b6c59045cfea0b5990676b28e97"
+    }
+  }
 }
