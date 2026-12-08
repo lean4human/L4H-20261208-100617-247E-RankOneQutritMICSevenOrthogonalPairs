@@ -24,6 +24,30 @@
           "value": "在紧接二能级系统的三维情形中，该猜想检验九个秩一效应保持信息完备时，Gram 矩阵可有多少个为零的非对角条目，每个无序对只计一次。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three fixes nine indices from 0 through 8. The index order omits the diagonal and counts each of the 36 possible distinct unordered pairs once. Count seven satisfies the bound.",
+        "correspondence": {
+          "conclusion": "The cardinality of the set of unordered pairs of distinct effects with zero trace product is at most seven.",
+          "correspondence": "An orthonormal coordinate choice represents each effect as a complex 3×3 matrix. Fin 9 indexes exactly d² effects. PosSemidef supplies Hermiticity. Real coefficients express membership in the Hermitian span. Cyclicity of trace identifies the two orders of every distinct pair.",
+          "definitions": "Sections 1–2 define MIC as a POVM of d² effects spanning the real Hermitian space. Equation (2) identifies the Gram entry with tr(EₐEᵦ). The finite filter represents an unordered pair once by its increasing index order.",
+          "hypotheses": "There are nine effects on ℂ³, each positive semidefinite of rank one, summing to the identity and spanning the Hermitian matrices over ℝ. The quantifier includes both equal and unequal traces.",
+          "reviewer": "site-review-CdST4woCq35uMlsHCz-Wk_aTpl5x7BEGNgRsVmQtc0M",
+          "scope": "The v2–v5 three-dimensional Conjecture 1 concerns every rank-one qutrit MIC. Conjecture 2 concerns Gram entries and distinct effects in the orthocross construction. Conjecture 3 concerns its inverse Gram entries. Conjecture 4 concerns the Weyl–Heisenberg spectral plateau and SIC families.",
+          "source_statement": "DeBrota, Fuchs and Stacey, The Varieties of Minimal Tomographically Complete Measurements, arXiv:1812.08762v5, §2, Conjecture 1, printed and PDF page 6 immediately after Example 1 and equation (19). A rank-1 MIC in dimension 3 can have no more than 7 pairs of orthogonal elements."
+        },
+        "dependencies": "The paper supplies equations (1) and (2), its rank-one convention and Example 1. The target imports Mathlib.Analysis.Matrix.PosDef. The independently compiled adapter imports the pinned TrureTuring module and applies its closed negation.",
+        "domains": "Nine labeled complex matrices of shape 3×3. Real scalars are used for Hermitian reconstruction. Pair cardinality is a natural number.",
+        "evidence": {
+          "audit_sha256": "687c766c32b1606fc427194c70a3594b3fe1d0228d67090b2e557c3e80287443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "119123bfa92700ce74bc7a0ad4388d4df7e84475f03e93e8b83097a7bc8c0cbf"
+        },
+        "nonvacuity": "Example 1 in the original paper presents an unbiased MIC with seven orthogonal pairs. The later fixed Lean theorem constructs an unequal-trace MIC with nine distinct formally certified pairs.",
+        "preparer": "site-publication-a8c8ea6657be24e805028a94bbcbe9947a9736d3",
+        "reviewer": "site-review-CdST4woCq35uMlsHCz-Wk_aTpl5x7BEGNgRsVmQtc0M",
+        "source_sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4",
+        "target_digest": "ecbd303523b3af3802d2ef7962bcdf278a350b6c59045cfea0b5990676b28e97"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -36,7 +60,7 @@
         "revision": "a8c8ea6657be24e805028a94bbcbe9947a9736d3",
         "sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecbd303523b3af3802d2ef7962bcdf278a350b6c59045cfea0b5990676b28e97"
     }
   }
