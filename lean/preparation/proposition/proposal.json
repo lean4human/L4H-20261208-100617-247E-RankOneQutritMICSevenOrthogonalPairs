@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(E_a)_{a=0}^{8}$ be any rank-one minimal informationally complete measurement (MIC) on $\\mathbb{C}^3$.",
+      "id": "measurements-and-dimension",
+      "lean_fragment": "∀ E : QutritRankOneMIC.Effects,\n    QutritRankOneMIC.IsRankOneMIC E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each effect $E_a\\in M_3(\\mathbb{C})$ is positive semidefinite and has rank one, and $\\sum_{a=0}^{8}E_a=I_3$.",
+      "id": "positive-rank-one-povm",
+      "lean_fragment": "(∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1 ∧ (∀ a, (E a).rank = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nine effects span the real vector space of Hermitian $3\\times 3$ matrices.",
+      "id": "real-hermitian-span",
+      "lean_fragment": "(∀ a, (E a).IsHermitian) ∧\n    ∀ H : Matrix (Fin 3) (Fin 3) ℂ, H.IsHermitian →\n      ∃ c : Fin 9 → ℝ, H = ∑ a, c a • E a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct effects $E_a$ and $E_b$ are orthogonal when $\\operatorname{tr}(E_aE_b)=0$.",
+      "id": "orthogonality-and-unordered-pairs",
+      "lean_fragment": "Finset.univ.filter (fun p => p.1 < p.2 ∧ Matrix.trace (E p.1 * E p.2) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\bigl\\{(a,b): 0\\le a<b\\le 8,\\ \\operatorname{tr}(E_a E_b)=0\\bigr\\}\\le 7.",
+      "id": "seven-pair-upper-bound",
+      "lean_fragment": "(QutritRankOneMIC.orthogonalPairs E).card ≤ 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8c8ea6657be24e805028a94bbcbe9947a9736d3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the universal bound of seven as a cardinality of increasing pairs with zero complex trace product. The authors' conjecture allows both equal and unequal effect traces. The later TrureTuring theorem exhibits an unequal-trace rank-one qutrit MIC with at least nine such pairs.",
+      "credit": "John B. DeBrota, Christopher A. Fuchs and Blake C. Stacey formulated the three-dimensional bound in arXiv:1812.08762v2 (5 February 2019), and it appears in §2, Conjecture 1, page 6 of the cited v5 (2020). Their v1 proposed the more general 2d+1 bound. Example 1 is the authors' construction. TrureTuring's QutritRankOneMicOrthogonalPairs.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 provides the independent Lean refutation.",
+      "motivation": "The paper asks how many pairs of Hilbert–Schmidt-orthogonal effects can occur while a rank-one measurement on a three-dimensional complex Hilbert space is still minimally informationally complete. The unbiased seven-pair construction in Example 1 motivated the conjecture.",
+      "statement": "Let $(E_a)_{a=0}^{8}$ be any rank-one minimal informationally complete measurement (MIC) on $\\mathbb{C}^3$. Two distinct effects $E_a$ and $E_b$ are orthogonal when $\\operatorname{tr}(E_aE_b)=0$. Conjecture 1 asserts that every such measurement satisfies\n$$\n\\#\\bigl\\{(a,b): 0\\le a<b\\le 8,\\ \\operatorname{tr}(E_a E_b)=0\\bigr\\}\\le 7.\n$$",
+      "title": "DeBrota, Fuchs and Stacey’s Conjecture 1 on orthogonal pairs in a rank-one qutrit MIC"
+    },
+    "zh": {
+      "contribution": "冻结目标按升序指标统计矩阵乘积的复数迹为零的无序对，断言其数目至多为七。原猜想同时涵盖等迹和不等迹的效应。TrureTuring 的后续定理给出了至少有九个正交对的不等迹三维秩一 MIC。",
+      "credit": "John B. DeBrota、Christopher A. Fuchs 和 Blake C. Stacey 在 2019 年 2 月 5 日的 arXiv:1812.08762v2 写出三维上界。所引 2020 年 v5 的第 2 节第 6 页猜想 1 保留了该表述。v1 提出一般维数的 2d+1 上界。例 1 归原作者，后续 Lean 否证见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 QutritRankOneMicOrthogonalPairs.result。",
+      "motivation": "原文研究三维复希尔伯特空间上的秩一测量保持最小信息完备时，能有多少对在希尔伯特–施密特内积下正交的效应。例 1 的等迹构造有七个正交对，并启发了猜想。",
+      "statement": "设 $(E_a)_{a=0}^{8}$ 是 $\\mathbb{C}^3$ 上任意一个秩一最小信息完备测量（MIC）。若 $\\operatorname{tr}(E_aE_b)=0$，则称两个不同的效应 $E_a$ 与 $E_b$ 正交。猜想 1 断言每个这样的测量都满足\n$$\n\\#\\bigl\\{(a,b): 0\\le a<b\\le 8,\\ \\operatorname{tr}(E_a E_b)=0\\bigr\\}\\le 7.\n$$",
+      "title": "三维秩一最小信息完备测量的正交对（DeBrota、Fuchs 和 Stacey 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100617-247E-RankOneQutritMICSevenOrthogonalPairs",
+  "review_scope": {
+    "boundary_cases": "Dimension three fixes nine indices from 0 through 8. The index order omits the diagonal and counts each of the 36 possible distinct unordered pairs once. Count seven satisfies the bound.",
+    "correspondence": {
+      "conclusion": "The cardinality of the set of unordered pairs of distinct effects with zero trace product is at most seven.",
+      "correspondence": "An orthonormal coordinate choice represents each effect as a complex 3×3 matrix. Fin 9 indexes exactly d² effects. PosSemidef supplies Hermiticity. Real coefficients express membership in the Hermitian span. Cyclicity of trace identifies the two orders of every distinct pair.",
+      "definitions": "Sections 1–2 define MIC as a POVM of d² effects spanning the real Hermitian space. Equation (2) identifies the Gram entry with tr(EₐEᵦ). The finite filter represents an unordered pair once by its increasing index order.",
+      "hypotheses": "There are nine effects on ℂ³, each positive semidefinite of rank one, summing to the identity and spanning the Hermitian matrices over ℝ. The quantifier includes both equal and unequal traces.",
+      "reviewer": "site-review-CdST4woCq35uMlsHCz-Wk_aTpl5x7BEGNgRsVmQtc0M",
+      "scope": "The v2–v5 three-dimensional Conjecture 1 concerns every rank-one qutrit MIC. Conjecture 2 concerns Gram entries and distinct effects in the orthocross construction. Conjecture 3 concerns its inverse Gram entries. Conjecture 4 concerns the Weyl–Heisenberg spectral plateau and SIC families.",
+      "source_statement": "DeBrota, Fuchs and Stacey, The Varieties of Minimal Tomographically Complete Measurements, arXiv:1812.08762v5, §2, Conjecture 1, printed and PDF page 6 immediately after Example 1 and equation (19). A rank-1 MIC in dimension 3 can have no more than 7 pairs of orthogonal elements."
+    },
+    "dependencies": "The paper supplies equations (1) and (2), its rank-one convention and Example 1. The target imports Mathlib.Analysis.Matrix.PosDef. The independently compiled adapter imports the pinned TrureTuring module and applies its closed negation.",
+    "domains": "Nine labeled complex matrices of shape 3×3. Real scalars are used for Hermitian reconstruction. Pair cardinality is a natural number.",
+    "nonvacuity": "Example 1 in the original paper presents an unbiased MIC with seven orthogonal pairs. The later fixed Lean theorem constructs an unequal-trace MIC with nine distinct formally certified pairs.",
+    "preparer": "site-publication-a8c8ea6657be24e805028a94bbcbe9947a9736d3",
+    "reviewer": "site-review-CdST4woCq35uMlsHCz-Wk_aTpl5x7BEGNgRsVmQtc0M",
+    "source_sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4",
+    "target_digest": "ecbd303523b3af3802d2ef7962bcdf278a350b6c59045cfea0b5990676b28e97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John B. DeBrota",
+      "Christopher A. Fuchs",
+      "Blake C. Stacey"
+    ],
+    "locator": "§2, Conjecture 1, printed p. 6, immediately after Example 1 and equation (19).",
+    "path": "README.md",
+    "prior_credit": "DeBrota, Fuchs and Stacey give an unbiased example with seven orthogonal pairs in Example 1 and propose the upper bound in Conjecture 1. The TrureTuring team’s cited Lean result refutes the bound by certifying a rank-one MIC with at least nine distinct unordered orthogonal pairs.",
+    "revision": "a8c8ea6657be24e805028a94bbcbe9947a9736d3",
+    "sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4"
+  },
+  "source_digest": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4",
+  "sources": {
+    "README.md": {
+      "sha256": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\n\n/- The MIC predicate and pair count follow TrureTuring's\n   QutritRankOneMicOrthogonalPairs at 319003fd4fb142c40fd66dcc33ac1295944461b1. -/\n\nopen Matrix\nopen scoped ComplexOrder\n\nabbrev QutritRankOneMIC.Effects := Fin 9 → Matrix (Fin 3) (Fin 3) ℂ\n\n/-- Nine positive semidefinite rank-one effects summing to the identity and spanning\nthe Hermitian matrices over ℝ. Positive semidefiniteness already implies Hermiticity. -/\ndef QutritRankOneMIC.IsRankOneMIC (E : QutritRankOneMIC.Effects) : Prop :=\n  (∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1 ∧ (∀ a, (E a).rank = 1) ∧\n    (∀ a, (E a).IsHermitian) ∧\n    ∀ H : Matrix (Fin 3) (Fin 3) ℂ, H.IsHermitian →\n      ∃ c : Fin 9 → ℝ, H = ∑ a, c a • E a\n\n/-- Increasing pairs represent unordered pairs of distinct effects. -/\nnoncomputable def QutritRankOneMIC.orthogonalPairs (E : QutritRankOneMIC.Effects) :\n    Finset (Fin 9 × Fin 9) := by\n  classical\n  exact Finset.univ.filter (fun p => p.1 < p.2 ∧ Matrix.trace (E p.1 * E p.2) = 0)\n\n/-- DeBrota, Fuchs and Stacey, arXiv:1812.08762v5, Conjecture 1 on page 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ E : QutritRankOneMIC.Effects,\n    QutritRankOneMIC.IsRankOneMIC E → (QutritRankOneMIC.orthogonalPairs E).card ≤ 7\n",
+    "state": "preparing",
+    "target_digest": "ecbd303523b3af3802d2ef7962bcdf278a350b6c59045cfea0b5990676b28e97"
+  },
+  "target_id": "proposition"
+}

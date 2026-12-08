@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 9 implements exactly 3² effects. An orthonormal change of coordinates and relabeling preserve admissibility and the count.",
+      "clause": "measurements-and-dimension",
+      "conclusion": "Every such family is subject to the same bound of seven.",
+      "definitions": "Effects abbreviates Fin 9 → Matrix (Fin 3) (Fin 3) ℂ. Choosing any orthonormal basis identifies the paper's complex Hilbert space of dimension three with this coordinate space.",
+      "dependencies": "Section 1 gives the minimal IC cardinality. Conjecture 1 in §2 fixes dimension three.",
+      "hypotheses": "IsRankOneMIC restricts the effect families by the MIC and rank-one conditions.",
+      "nonvacuity": "Example 1 gives an equal-trace family. The fixed TrureTuring theorem constructs an unequal-trace family.",
+      "quantifiers": "The target is universal over effect families satisfying IsRankOneMIC.",
+      "scope_and_credit": "The paper is by John B. DeBrota, Christopher A. Fuchs and Blake C. Stacey. The three-dimensional formulation occurs in arXiv:1812.08762v2 through v5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one excludes zero effects. For each effect, I₃ minus that effect is the sum of the remaining positive semidefinite effects and is positive semidefinite.",
+      "clause": "positive-rank-one-povm",
+      "conclusion": "The count applies to rank-one POVMs satisfying informational completeness.",
+      "definitions": "Matrix.PosSemidef is Hermitian positive semidefiniteness. Matrix rank one describes a positive multiple of a rank-one projection here. The Lean numeral 1 denotes the identity matrix.",
+      "dependencies": "Equation (1) gives normalization and §2 equation (6) identifies the rank-one effect convention. The target imports Mathlib.Analysis.Matrix.PosDef.",
+      "hypotheses": "Positive semidefiniteness and normalization are the POVM conditions of §1. Rank one is the additional class in Conjecture 1.",
+      "nonvacuity": "The fixed witness uses positive weights 3, 2, 2, 4, 3, 3, 9, 7, 11 divided by 46, with explicitly checked sum and rank.",
+      "quantifiers": "The positivity and complex matrix rank conditions apply to all nine effects. The sum uses all nine indices.",
+      "scope_and_credit": "Equal traces describe Example 1. The universally quantified conjecture and target include both equal and unequal traces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition includes the zero Hermitian matrix with all coefficients zero and includes the identity by POVM normalization.",
+      "clause": "real-hermitian-span",
+      "conclusion": "The bound applies with full informational completeness on the Hermitian space.",
+      "definitions": "The explicit formula is membership in the real span of the effects. Each effect is Hermitian, so the span is contained in the Hermitian subspace.",
+      "dependencies": "Section 1 defines IC by spanning the Hermitian operators. Section 2 also uses linear independence of the MIC effects.",
+      "hypotheses": "The repeated Hermiticity condition follows from Matrix.PosSemidef.isHermitian. Requiring span and exactly nine effects also gives a basis in the real dimension-nine space.",
+      "nonvacuity": "The fixed counterexample supplies a reconstruction formula from nine Hermitian coordinates.",
+      "quantifiers": "For every Hermitian matrix H, there is a family of real coefficients indexed by the nine effects.",
+      "scope_and_credit": "The mathematical MIC assumptions from the original authors are retained in the later formal counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing indices exclude diagonal pairs and select exactly one order from each of the 36 possible unordered pairs.",
+      "clause": "orthogonality-and-unordered-pairs",
+      "conclusion": "Every unordered orthogonal pair contributes exactly one element to the finset.",
+      "definitions": "The zero condition is equality in ℂ of the trace of the product, as in the paper's Gram matrix.",
+      "dependencies": "Equation (2) identifies the trace product as the Gram entry. Example 1 and equation (19) establish the convention of counting the symmetric zero entries in pairs.",
+      "hypotheses": "The effects are PSD and Hermitian. Cyclicity of trace makes the condition symmetric.",
+      "nonvacuity": "The fixed Lean proof exhibits nine increasing pairs and checks the complex trace equality for each pair.",
+      "quantifiers": "All index pairs in Fin 9 × Fin 9 are tested with the increasing-order condition.",
+      "scope_and_credit": "The orthocross no-zero clause in Conjecture 2 concerns a particular family of MICs. This clause supplies the pair criterion for the general rank-one qutrit class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A family with seven pairs meets the conjectured bound. Any family with eight or more pairs refutes it.",
+      "clause": "seven-pair-upper-bound",
+      "conclusion": "The conclusion is the weak upper bound of seven, with the exact direction of Conjecture 1.",
+      "definitions": "Finset.card counts the distinct increasing index pairs satisfying the trace-zero condition.",
+      "dependencies": "Section 2, Conjecture 1, printed and PDF page 6 of arXiv:1812.08762v5 gives this bound immediately after equation (19).",
+      "hypotheses": "The implication is evaluated under all of the MIC conditions in the source.",
+      "nonvacuity": "The authors give a family with seven pairs, and the fixed Lean theorem gives a family with at least nine.",
+      "quantifiers": "For every rank-one qutrit MIC, the same finite bound is asserted.",
+      "scope_and_credit": "The proposition records the original conjecture. The pinned TrureTuring result proves its negation and is a separate contribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "119123bfa92700ce74bc7a0ad4388d4df7e84475f03e93e8b83097a7bc8c0cbf",
+  "repository": "lean4human/L4H-20261208-100617-247E-RankOneQutritMICSevenOrthogonalPairs",
+  "reviewer_operation": "site-review-CdST4woCq35uMlsHCz-Wk_aTpl5x7BEGNgRsVmQtc0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target preserve every condition of Conjecture 1 and its definitions in §§1–2. At d=3 the minimal POVM has nine positive semidefinite effects summing to the identity. The rank-one restriction and informational completeness are explicit, with the latter expressed by reconstruction of any Hermitian matrix over ℝ. Hermiticity follows from positive semidefiniteness. The Gram equation uses the trace of the product, which is invariant under swapping the factors. Increasing indices count each distinct unordered pair once and the cardinality comparison is ≤ 7. The authors' example is unbiased and has seven orthogonal pairs. Their conjecture ranges over both trace cases. The earlier v1's 2d+1 assertion specializes to seven at d=3, and the cited v5 uses the literal dimension-three wording first present in v2. The independently checked fixed upstream result negates the exact frozen proposition.",
+  "source_digest": "ba2be4f5d992750c133e49584498d8a95942e6c44a130cf2eff5a13db5c347e4",
+  "target_id": "proposition"
+}
